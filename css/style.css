@@ -5,8 +5,11 @@
 
 :root {
   /* === COULEURS DE LA SORTIE (modifiées par outils/nouvelle_sortie.py) === */
-  --accent: #496852;        /* couleur des textes et icônes réseaux */
-  --accent-fonce: #25382b;  /* survol du menu (calculée automatiquement) */
+  --accent: #eadac9;        /* couleur des textes et icônes réseaux */
+  --accent-fonce: #7e0c04;  /* survol du menu (calculée automatiquement) */
+  --sortie-texte: #111;          /* texte du bloc sortie (foncé si la pochette est claire) */
+  --sortie-bouton-fond: #7e0c04;    /* bouton LISTEN */
+  --sortie-bouton-texte: #fff;
   --noir: #000;
   --blanc: #fff;
   --largeur: 1140px;      /* largeur max du contenu */
@@ -29,7 +32,7 @@ a { color: inherit; }
 
 /* ---------- EN-TÊTE (accueil) ---------- */
 .entete {
-  background: #000 url("../images/Title-Banner.jpg") no-repeat center / cover;
+  background: #000 url("../images/entete-fond.jpg") no-repeat center / cover;
   padding: 0 10px;
   display: flex;
   flex-direction: column;
@@ -74,18 +77,22 @@ a { color: inherit; }
 .sortie {
   background: url("../images/sortie-fond.jpg") no-repeat center / cover;
   min-height: 730px;
+  padding-block: 50px !important;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   gap: 20px;
   padding: 10px;
-  color: var(--blanc);
+  color: var(--sortie-texte);
   text-align: center;
 }
 .sortie p, .sortie h2 { margin: 0; font-weight: 600; line-height: 1; }
+.sortie .pochette { width: min(440px, 70vw); height: auto; box-shadow: 0 12px 40px rgba(0,0,0,.35); transition: transform .3s; }
+.sortie a:hover .pochette { transform: scale(1.02); }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sortie .sur-titre { font-size: 58px; }
 .sortie h2 { font-size: 149px; }
 .bouton-blanc {
   display: inline-block;
-  background: var(--blanc); color: #000;
+  background: var(--sortie-bouton-fond); color: var(--sortie-bouton-texte);
   font-family: var(--titre); font-size: 28px; font-weight: 500; line-height: 1;
   padding: 12px 24px; border-radius: 3px;
   text-decoration: none;
@@ -243,8 +250,9 @@ a { color: inherit; }
   .reseaux svg { width: 12px; height: 12px; }
 
   .photo { aspect-ratio: 390 / 202; }
-  .sortie { min-height: 356px; background-image: url("../images/sortie-fond-mobile.jpg"); overflow: hidden; }
+  .sortie { min-height: 356px; background-image: url("../images/sortie-fond-mobile.jpg"); overflow: hidden; padding-block: 36px !important; }
   .sortie .sur-titre { font-size: 36px; }
+  .sortie .pochette { width: 72vw; }
   .sortie h2 { font-size: min(92px, 22vw); }
 
   .videos { padding: 40px; }
