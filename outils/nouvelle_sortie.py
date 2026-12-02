@@ -26,6 +26,7 @@ Ce que fait chaque option :
   --mode-sortie auto (défaut) / clair / sombre : couleur du texte selon la pochette
   --clip        lien YouTube : ajouté en 1re position du carrousel
   --miniature   miniature du clip (sinon celle de YouTube)           → images/clips/<id>.jpg
+  --position-clip  place du clip dans le carrousel (1 = premier, par défaut)
   --titre-clip  nom du clip (facultatif, sinon le titre de la sortie)
   --fond        fond texturé des sections non noires                 → images/fond-texture.jpg
                 + version plus foncée pour l'en-tête                 → images/entete-fond.jpg
@@ -163,7 +164,7 @@ def id_youtube(url):
     return m.group(1)
 
 
-def clip(url, miniature, titre):
+def clip(url, miniature, titre, position=1):
     vid = id_youtube(url)
     if miniature:
         (IMG / "clips").mkdir(exist_ok=True)
@@ -181,11 +182,18 @@ def clip(url, miniature, titre):
         index.write_text(s)
         print(f"✔ clip {vid} déjà présent : miniature et nom mis à jour")
         return
-    repere = "<!-- CLIPS: les nouveaux clips s'ajoutent ici, en premier -->"
-    ligne = f"""{repere}
-            <button class="diapo" data-youtube="{vid}" style="background-image:url('{fond}')" aria-label="{label}"></button>"""
-    index.write_text(s.replace(repere, ligne, 1))
-    print(f"✔ clip {vid} ajouté en 1re position du carrousel")
+    nouveau = f"<button class=\"diapo\" data-youtube=\"{vid}\" style=\"background-image:url('{fond}')\" aria-label=\"{label}\"></button>"
+    existants = list(re.finditer(r'\n([ \t]*)<button class="diapo"[^>]*></button>', s))
+    if not existants:
+        sys.exit("Carrousel introuvable dans index.html")
+    if position <= len(existants):          # avant le clip qui occupe cette place
+        m = existants[max(position, 1) - 1]
+        s = s[:m.start()] + f"\n{m.group(1)}{nouveau}" + s[m.start():]
+    else:                                    # sinon à la fin
+        m = existants[-1]
+        s = s[:m.end()] + f"\n{m.group(1)}{nouveau}" + s[m.end():]
+    index.write_text(s)
+    print(f"✔ clip {vid} ajouté en position {min(max(position, 1), len(existants) + 1)} du carrousel")
 
 
 # ---------- fond texturé ----------
@@ -206,7 +214,7 @@ if __name__ == "__main__":
     p.add_argument("--photo-centrage", type=float, default=0.4, help="0 = haut de la photo, 0.5 = milieu (défaut 0.4)")
     p.add_argument("--sur-titre"); p.add_argument("--titre"); p.add_argument("--lien")
     p.add_argument("--pochette"); p.add_argument("--mode-sortie", choices=["auto", "clair", "sombre"], default="auto", help="texte foncé sur fond clair, ou blanc sur fond sombre (auto = selon la pochette)"); p.add_argument("--clip"); p.add_argument("--miniature")
-    p.add_argument("--fond"); p.add_argument("--titre-clip", help="nom du clip (accessibilité), facultatif")
+    p.add_argument("--fond"); p.add_argument("--titre-clip", help="nom du clip (accessibilité), facultatif"); p.add_argument("--position-clip", type=int, default=1, help="place dans le carrousel (1 = premier)")
     a = p.parse_args()
     if not any(vars(a).values()):
         p.print_help(); sys.exit(0)
@@ -214,7 +222,7 @@ if __name__ == "__main__":
     if a.photo: photo(a.photo, a.photo_centrage)
     if a.sur_titre or a.titre or a.lien: bloc_sortie(a.sur_titre, a.titre, a.lien)
     if a.pochette: pochette(a.pochette, a.mode_sortie)
-    if a.clip: clip(a.clip, a.miniature, a.titre_clip or a.titre)
+    if a.clip: clip(a.clip, a.miniature, a.titre_clip or a.titre, a.position_clip)
     elif a.miniature: sys.exit("--miniature sans --clip : donne aussi le lien du clip.")
     if a.fond: fond(a.fond)
     if a.couleur_secondaire: couleur_secondaire(a.couleur_secondaire)
