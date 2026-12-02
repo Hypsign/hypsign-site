@@ -32,7 +32,7 @@ a { color: inherit; }
 
 /* ---------- EN-TÊTE (accueil) ---------- */
 .entete {
-  background: #000 url("../images/entete-fond.jpg") no-repeat center / cover;
+  background: #000 url("../images/entete-fond.jpg?v=202612022221") no-repeat center / cover;
   padding: 0 10px;
   display: flex;
   flex-direction: column;
@@ -69,13 +69,13 @@ a { color: inherit; }
 
 /* ---------- PHOTO DU GROUPE ---------- */
 .photo {
-  background: url("../images/photo-groupe.jpg") no-repeat center / cover;
+  background: url("../images/photo-groupe.jpg?v=202612022221") no-repeat center / cover;
   aspect-ratio: 1425 / 778;
 }
 
 /* ---------- DERNIÈRE SORTIE ---------- */
 .sortie {
-  background: url("../images/sortie-fond.jpg") no-repeat center / cover;
+  background: url("../images/sortie-fond.jpg?v=202612022221") no-repeat center / cover;
   min-height: 730px;
   padding-block: 50px !important;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -102,7 +102,7 @@ a { color: inherit; }
 
 /* ---------- CARROUSEL VIDÉOS ---------- */
 .videos {
-  background: url("../images/fond-texture.jpg") no-repeat center / cover;
+  background: url("../images/fond-texture.jpg?v=202612022221") no-repeat center / cover;
   padding: 40px;
 }
 .carrousel { width: 75%; margin: 0 auto; padding: 10px; position: relative; }
@@ -160,7 +160,7 @@ a { color: inherit; }
 
 /* ---------- CONTACT ---------- */
 .contact {
-  background: url("../images/fond-texture.jpg") no-repeat center / cover;
+  background: url("../images/fond-texture.jpg?v=202612022221") no-repeat center / cover;
   display: flex; justify-content: center; gap: 20px;
   padding: 0 0 40px;
   text-align: center;
@@ -250,7 +250,7 @@ a { color: inherit; }
   .reseaux svg { width: 12px; height: 12px; }
 
   .photo { aspect-ratio: 390 / 202; }
-  .sortie { min-height: 356px; background-image: url("../images/sortie-fond-mobile.jpg"); overflow: hidden; padding-block: 36px !important; }
+  .sortie { min-height: 356px; background-image: url("../images/sortie-fond-mobile.jpg?v=202612022221"); overflow: hidden; padding-block: 36px !important; }
   .sortie .sur-titre { font-size: 36px; }
   .sortie .pochette { width: 72vw; }
   .sortie h2 { font-size: min(92px, 22vw); }

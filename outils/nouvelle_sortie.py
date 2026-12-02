@@ -208,6 +208,18 @@ def fond(chemin):
     print("✔ fond texturé des sections + version plus foncée pour l'en-tête")
 
 
+def anti_cache():
+    """Ajoute ?v=<date> aux fichiers CSS/JS/images : les navigateurs rechargent la nouvelle version
+    au lieu d'afficher l'ancienne gardée en cache (GitHub Pages garde les fichiers 10 min)."""
+    from datetime import datetime
+    v = datetime.now().strftime("%Y%m%d%H%M")
+    motif = re.compile(r"((?:css|js|images)/[^\"'()?#\s]+\.(?:css|js|jpg|jpeg|png|svg))(\?v=\d+)?")
+    for f in [RACINE / "index.html", RACINE / "epk/index.html", RACINE / "css/style.css"]:
+        if f.exists():
+            f.write_text(motif.sub(rf"\1?v={v}", f.read_text()))
+    print(f"✔ version {v} (anti-cache)")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Met à jour hypsign.com pour une nouvelle sortie.")
     p.add_argument("--couleur"); p.add_argument("--couleur-secondaire"); p.add_argument("--photo")
@@ -226,4 +238,5 @@ if __name__ == "__main__":
     elif a.miniature: sys.exit("--miniature sans --clip : donne aussi le lien du clip.")
     if a.fond: fond(a.fond)
     if a.couleur_secondaire: couleur_secondaire(a.couleur_secondaire)
+    anti_cache()
     print("Terminé. Vérifier le rendu, puis publier (git commit + push).")
