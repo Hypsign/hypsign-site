@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypsign Website</title>
+  <meta name="description" content="Welcome to the official Hypsign website, your ultimate destination for all things related to this electrifying pop rock sensation!">
+  <meta property="og:title" content="Hypsign Website">
+  <meta property="og:description" content="Welcome to the official Hypsign website, your ultimate destination for all things related to this electrifying pop rock sensation!">
+  <meta property="og:image" content="https://hypsign.com/images/6DV2776.jpg">
+  <meta property="og:url" content="https://hypsign.com/">
+  <link rel="icon" href="images/Sablier-Blanc-300x300.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE : menu, logo, réseaux ===== -->
+  <header class="entete">
+    <nav class="menu" aria-label="Menu principal">
+      <button class="menu-bouton" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      <ul>
+        <li><a href="https://hyperfollow.com/hypsign" target="_blank" rel="noopener">MUSIC</a></li>
+        <li><a href="https://www.youtube.com/playlist?list=PLe2odrSLP_bsqxOtpUDjMXdX_lYxXPYo8" target="_blank" rel="noopener">VIDEO</a></li>
+        <li><a href="#shows">SHOWS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+
+    <a class="logo" href="./"><img src="images/Hypsign-Blanc-1920x1080-1-1024x576.png" width="1024" height="576" alt="Hypsign"></a>
+
+    <div class="reseaux">
+      <a href="https://www.youtube.com/channel/UCqAZt9Lrdi_cXKxH6xbXAOw" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="images/icons.svg#youtube"/></svg></a>
+      <a href="https://www.facebook.com/hypsign/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="images/icons.svg#facebook"/></svg></a>
+      <a href="https://www.instagram.com/hypsign/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="images/icons.svg#instagram"/></svg></a>
+      <a href="https://www.tiktok.com/@hypsign" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="images/icons.svg#tiktok"/></svg></a>
+      <a href="https://open.spotify.com/artist/5HtV4GHc3dQbPeQeBeZsj9" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="images/icons.svg#spotify"/></svg></a>
+      <a href="https://music.apple.com/ch/artist/hypsign/1552409458" target="_blank" rel="noopener" aria-label="Apple Music"><svg><use href="images/icons.svg#apple"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PHOTO DU GROUPE ===== -->
+    <section class="photo" aria-hidden="true"></section>
+
+    <!-- ===== DERNIÈRE SORTIE (à changer pour chaque nouveau single) ===== -->
+    <section class="sortie">
+      <p class="sur-titre">THE LATEST SINGLE</p>
+      <h2>DOWNFALL</h2>
+      <a class="bouton-blanc" href="https://hyperfollow.com/downfallsingle" target="_blank" rel="noopener">LISTEN</a>
+    </section>
+
+    <!-- ===== CARROUSEL VIDÉOS (ajouter une vidéo = ajouter une ligne <button>) ===== -->
+    <section class="videos">
+      <div class="carrousel">
+        <div class="piste">
+          <div class="rail">
+            <button class="diapo" data-youtube="JzR7qM4uaGM" style="background-image:url('images/GTFO-Miniature.jpg')" aria-label="GTFO"></button>
+            <button class="diapo" data-youtube="fvhm69YXDAg" style="background-image:url('images/Wish-I-Knew-Lyrics-Miniature-V2.jpg')" aria-label="Wish I Knew"></button>
+            <button class="diapo" data-youtube="dJtMtIOUGKs" style="background-image:url('images/Cold-Miniature.jpg')" aria-label="Cold"></button>
+            <button class="diapo" data-youtube="Zm1ZLAuXzzs" style="background-image:url('images/NCH-ACC-Miniature-V2.jpg')" aria-label="Not Coming Home (acoustique)"></button>
+            <button class="diapo" data-youtube="-vBkpoIiFEw" style="background-image:url('images/NCH-Miniature.jpg')" aria-label="Not Coming Home"></button>
+          </div>
+        </div>
+        <button class="fleche prec" aria-label="Précédent">&#10094;</button>
+        <button class="fleche suiv" aria-label="Suivant">&#10095;</button>
+        <div class="points"></div>
+      </div>
+    </section>
+
+    <!-- ===== CONCERTS (widget Bandsintown, mis à jour automatiquement) ===== -->
+    <section class="concerts noir" id="shows">
+      <div class="contenu">
+        <script charset="utf-8" src="https://widgetv3.bandsintown.com/main.min.js"></script>
+        <a class="bit-widget-initializer"
+          data-artist-name="id_15484967"
+          data-background-color="rgba(0,0,0,1)"
+          data-separator-color="#DDDDDD"
+          data-text-color="rgba(255,255,255,1)"
+          data-font="Tahoma"
+          data-auto-style="true"
+          data-button-label-capitalization="capitalize"
+          data-location-capitalization="capitalize"
+          data-venue-capitalization="capitalize"
+          data-display-local-dates="true"
+          data-local-dates-position="tab"
+          data-display-past-dates="true"
+          data-display-start-time="true"
+          data-social-share-icon="false"
+          data-display-limit="all"
+          data-date-format="MMM. D, YYYY"
+          data-date-orientation="horizontal"
+          data-date-border-color="#4A4A4A"
+          data-date-border-width="1px"
+          data-date-border-radius="10px"
+          data-event-ticket-cta-size="medium"
+          data-event-ticket-text="TICKETS"
+          data-event-ticket-cta-text-color="#FFFFFF"
+          data-event-ticket-cta-bg-color="#4A4A4A"
+          data-event-ticket-cta-border-color="#4A4A4A"
+          data-event-ticket-cta-border-width="0px"
+          data-event-ticket-cta-border-radius="4px"
+          data-sold-out-button-text-color="#FFFFFF"
+          data-sold-out-button-background-color="#4A4A4A"
+          data-sold-out-button-border-color="#4A4A4A"
+          data-sold-out-button-clickable="true"
+          data-event-rsvp-position="left"
+          data-event-rsvp-cta-size="medium"
+          data-event-rsvp-text="REMIND ME"
+          data-event-rsvp-cta-text-color="#4A4A4A"
+          data-event-rsvp-cta-bg-color="#FFFFFF"
+          data-event-rsvp-cta-border-color="#4A4A4A"
+          data-event-rsvp-cta-border-width="1px"
+          data-event-rsvp-cta-border-radius="4px"
+          data-follow-section-position="hidden"
+          data-play-my-city-position="hidden"
+          data-language="en"
+          data-layout-breakpoint="900"
+          data-bit-logo-position="bottomRight"
+          data-bit-logo-color="#CCCCCC"></a>
+      </div>
+    </section>
+
+    <!-- ===== BIO ===== -->
+    <section class="bio noir">
+      <div class="contenu">
+        <p>If Rock, Pop, and Hip-Hop had a baby… it would sound like Hypsign.</p>
+        <p>Hypsign is Anthony and Lionel—two best friends who grew up making music together. As their tastes and creativity evolved, they decided to blend everything they love into a sound that defies categories.</p>
+        <p>Their debut album Monster serves as the anchor point of their universe, driven by a passion for pushing rock’s boundaries and crafting massive-sounding productions. Inspired by artists like Twenty One Pilots and Yungblud, their music carries the spirit of pop-punk at its core—something fans often compare to Blink-182 or Linkin Park. Not knowing what to call their genre, they jokingly coined the term « Pop-Hip-Rock »—a name that stuck after being brought up in interviews.</p>
+        <p>From 2024 to 2025 Hypsign took part in Proxima by Les Docks, a development program for emerging artists, Hypsign is evolving faster than ever, bringing their high-energy sound to the stage.</p>
+        <p>In short, Hypsign represents the future of rock music with its innovative sound that is sure to captivate a broad audience.</p>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+      <div>
+        <h2>MANAGEMENT</h2>
+        <p><strong>Antoine Chiusano</strong></p>
+        <p><a href="mailto:Hypsign@gmail.com">Hypsign@gmail.com</a></p>
+        <p><strong>+41 78 881 75 92</strong></p>
+      </div>
+      <div class="booking">
+        <h2>BOOKING</h2>
+        <a href="https://www.rockstar-publishing.com/" target="_blank" rel="noopener"><img src="images/RockstarLogo.png" alt="Rockstar Publishing"></a>
+      </div>
+    </section>
+
+    <!-- ===== PARTENAIRES ===== -->
+    <section class="partenaires">
+      <img src="images/Proxima-etc-V4-1024x128.jpg" width="1024" height="128" alt="Rock4Future, Proxima by Les Docks, SUISA Songwriting Camp">
+    </section>
+    <section class="sponsors noir">
+      <img src="images/Sponsors-768x120.jpg" width="768" height="120" alt="Soutiens et partenaires">
+    </section>
+  </main>
+
+  <footer class="pied noir">
+    <div class="contenu"><p>© Hypsign Records 2025</p></div>
+  </footer>
+
+  <!-- Fenêtre vidéo -->
+  <div class="lightbox" role="dialog" aria-label="Vidéo">
+    <button class="fermer" aria-label="Fermer">&times;</button>
+    <iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
