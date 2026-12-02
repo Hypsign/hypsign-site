@@ -20,3 +20,7 @@ CNAME                 → indique à GitHub le nom de domaine (hypsign.com)
 - **Ajouter une vidéo au carrousel** : copier une ligne `<button class="diapo" ...>` et changer l'identifiant YouTube (`data-youtube`) et la miniature.
 - **Concerts** : rien à faire, le widget Bandsintown se met à jour tout seul.
 - **Couleurs** : en haut de `css/style.css` (`--vert`, etc.).
+
+## Publication
+
+Chaque modification envoyée sur la branche `main` est mise en ligne automatiquement sur hypsign.com (GitHub Pages) en 1 à 2 minutes.
