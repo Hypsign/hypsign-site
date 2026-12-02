@@ -4,8 +4,9 @@
    ========================================================= */
 
 :root {
-  --vert: #496852;        /* vert Hypsign (menu, titres, icônes) */
-  --vert-fonce: #25382b;  /* survol du menu */
+  /* === COULEURS DE LA SORTIE (modifiées par outils/nouvelle_sortie.py) === */
+  --accent: #496852;        /* couleur des textes et icônes réseaux */
+  --accent-fonce: #25382b;  /* survol du menu (calculée automatiquement) */
   --noir: #000;
   --blanc: #fff;
   --largeur: 1140px;      /* largeur max du contenu */
@@ -18,7 +19,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--titre);
-  color: var(--vert);
+  color: var(--accent);
   background: var(--blanc);
 }
 img { max-width: 100%; height: auto; display: block; }
@@ -40,13 +41,13 @@ a { color: inherit; }
   font-size: 59px;
   font-weight: 600;
   line-height: 1;
-  color: var(--vert);
+  color: var(--accent);
   text-decoration: none;
   display: block;
   padding: 2px 0;
   transition: color .3s;
 }
-.menu a:hover { color: var(--vert-fonce); }
+.menu a:hover { color: var(--accent-fonce); }
 .menu-bouton { display: none; }
 
 .logo { margin: -120px 0; }        /* le logo PNG a beaucoup de marge transparente */
@@ -56,7 +57,7 @@ a { color: inherit; }
 .reseaux a {
   width: 40px; height: 40px;
   border-radius: 50%;
-  background: var(--vert);
+  background: var(--accent);
   display: grid; place-items: center;
   transition: opacity .3s;
 }
@@ -65,13 +66,13 @@ a { color: inherit; }
 
 /* ---------- PHOTO DU GROUPE ---------- */
 .photo {
-  background: url("../images/Shooting-Downfall_Banner.jpg") no-repeat center / cover;
+  background: url("../images/photo-groupe.jpg") no-repeat center / cover;
   aspect-ratio: 1425 / 778;
 }
 
 /* ---------- DERNIÈRE SORTIE ---------- */
 .sortie {
-  background: url("../images/Downfall-Banner-Website-copy.jpg") no-repeat center / cover;
+  background: url("../images/sortie-fond.jpg") no-repeat center / cover;
   min-height: 730px;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   gap: 20px;
@@ -94,7 +95,7 @@ a { color: inherit; }
 
 /* ---------- CARROUSEL VIDÉOS ---------- */
 .videos {
-  background: url("../images/Video-section-banner-2.jpg") no-repeat center / cover;
+  background: url("../images/fond-texture.jpg") no-repeat center / cover;
   padding: 40px;
 }
 .carrousel { width: 75%; margin: 0 auto; padding: 10px; position: relative; }
@@ -152,7 +153,7 @@ a { color: inherit; }
 
 /* ---------- CONTACT ---------- */
 .contact {
-  background: url("../images/Video-section-banner-2.jpg") no-repeat center / cover;
+  background: url("../images/fond-texture.jpg") no-repeat center / cover;
   display: flex; justify-content: center; gap: 20px;
   padding: 0 0 40px;
   text-align: center;
@@ -160,8 +161,8 @@ a { color: inherit; }
 .contact > div { width: 522px; padding: 10px; }
 .contact h2 { font-size: 60px; font-weight: 400; line-height: 90px; margin: 0 0 14px; }
 .contact p { font-size: 28px; line-height: 42px; margin: 0; }
-.contact a { color: var(--vert); text-decoration: none; }
-.contact a:hover { color: #0568f6; }
+.contact a { color: var(--accent); text-decoration: none; }
+.contact a:hover { color: var(--accent-fonce); }
 .contact .booking img { width: 221px; margin: 20px auto 0; }
 
 /* ---------- PARTENAIRES + PIED DE PAGE ---------- */
@@ -242,7 +243,7 @@ a { color: inherit; }
   .reseaux svg { width: 12px; height: 12px; }
 
   .photo { aspect-ratio: 390 / 202; }
-  .sortie { min-height: 356px; background-size: 260% auto; overflow: hidden; }
+  .sortie { min-height: 356px; background-image: url("../images/sortie-fond-mobile.jpg"); overflow: hidden; }
   .sortie .sur-titre { font-size: 36px; }
   .sortie h2 { font-size: min(92px, 22vw); }
 

@@ -24,3 +24,18 @@ CNAME                 → indique à GitHub le nom de domaine (hypsign.com)
 ## Publication
 
 Chaque modification envoyée sur la branche `main` est mise en ligne automatiquement sur hypsign.com (GitHub Pages) en 1 à 2 minutes.
+
+## Nouvelle sortie
+
+Tout ce qui change à chaque sortie est regroupé :
+
+| Élément | Où |
+| --- | --- |
+| Couleur des textes et icônes réseaux | `css/style.css` → `--accent` |
+| Grande photo du groupe | `images/photo-groupe.jpg` |
+| Sur-titre, titre, lien LISTEN | `index.html`, entre `SORTIE:DEBUT` et `SORTIE:FIN` |
+| Fond du bloc sortie (généré depuis la pochette) | `images/sortie-fond.jpg` + `images/sortie-fond-mobile.jpg` |
+| Clips du carrousel | `index.html`, sous le repère `CLIPS` |
+| Fond texturé des sections non noires | `images/fond-texture.jpg` |
+
+L'outil `outils/nouvelle_sortie.py` fait tout en une commande (voir l'aide : `python3 outils/nouvelle_sortie.py`).
